@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten Today on ServiceNow — approval workflow with automated tests</title>
+<meta name="description" content="The Ten Today discount approval workflow built on ServiceNow by Rupak Ghanpathi (ex-HDFC Bank BA): approval routing by limit, incidents with SLAs, audit history and six automated ATF tests.">
+<link rel="icon" href="favicon.svg">
+<style>
+body{margin:0;font:16px/1.6 Inter,system-ui,Arial,sans-serif;color:#1C1917;background:#FAFAF9}
+.w{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+a{color:#7C2D3A}
+.k{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#78716C;margin:0 0 8px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.15rem;margin:28px 0 10px}
+.card{background:#fff;border:1px solid #ECE7E1;border-radius:14px;padding:14px 16px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:#fff;border:1px solid #ECE7E1;border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #F1EEEA;vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#78716C}
+.btn{display:inline-block;text-decoration:none;background:#7C2D3A;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;margin:6px 8px 0 0}
+.btn.s{background:#fff;color:#1C1917;border:1px solid #E7E1DA}
+.note{font-size:.85rem;color:#57534E}
+</style></head><body><div class="w">
+<p class="k"><a href="index.html" style="color:inherit;text-decoration:none">Ten Today</a> · ServiceNow build · Rupak Ghanpathi, ex-HDFC Bank BA</p>
+<h1>The same discount approval rules, built and tested on ServiceNow.</h1>
+<p>At HDFC Bank I pushed 15+ releases through ServiceNow change management as a Business Analyst. Here I built the workflow myself: a scoped ServiceNow app that routes each discount to the right approver, raises an incident with an SLA when a payment comes in short, keeps an audit history, and proves its rules with automated tests that run inside the platform.</p>
+<p><a class="btn" href="case.html">See a live case read from ServiceNow →</a><a class="btn s" href="ba.html">Full BA pack</a><a class="btn s" href="index.html">Back to Ten Today</a></p>
+
+<h2>What the ServiceNow app does</h2>
+<div class="card"><b>Routing by limit.</b> A discount up to 8% goes to the finance controller (Vikram); 9% and above goes to the CFO. The requester can never approve their own request.</div>
+<div class="card"><b>Exceptions become incidents.</b> When a payment comes in short of what was approved, the app opens an incident for the receivables owner (Asha) with a 48-hour SLA.</div>
+<div class="card"><b>Audit history.</b> Changes to discount records are audited, and each approval carries a SHA-256 fingerprint that matches the one computed in Ten Today and in the browser. A change after approval breaks the seal; a correcting entry restores it.</div>
+<div class="card"><b>Forecast and verdict.</b> Break-even is shown as a forecast at approval and judged again at close, so the record says whether the discount actually paid for itself.</div>
+
+<h2>Six automated tests (ATF), run inside ServiceNow</h2>
+<table><thead><tr><th>Test</th><th>Control</th><th>What it proves</th></tr></thead><tbody>
+<tr><td>ATF-01</td><td>C2</td><td>The requester's own approval is refused</td></tr>
+<tr><td>ATF-02</td><td>C2</td><td>Boundary: exactly 8% goes to the finance controller, 9% to the CFO; 8.01% cannot be entered (whole-percent field)</td></tr>
+<tr><td>ATF-03</td><td>C5</td><td>No new discount for a retailer with an open rejection</td></tr>
+<tr><td>ATF-04</td><td>C7</td><td>A change after approval breaks the seal; a correcting entry restores it</td></tr>
+<tr><td>ATF-05</td><td>C7</td><td>ServiceNow's fingerprint is standard SHA-256, identical to Ten Today's and the browser's</td></tr>
+<tr><td>ATF-06</td><td>C6</td><td>A short payment fails its control and opens an incident for the receivables owner</td></tr>
+</tbody></table>
+<p class="note">Every change a test makes is rolled back after the run. Built on a ServiceNow personal developer instance, Nov 2026. Sample data; no customer results claimed.</p>
+</div></body></html>
