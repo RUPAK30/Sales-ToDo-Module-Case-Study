@@ -65,7 +65,7 @@
 <p><b>Who it hurts.</b> Finance (money out without proof), tax (output tax cut that later gets reversed), receivables (short payments nobody can explain), auditors (no trail).</p></div>
 <div><p><b>Where it sits.</b> ① Today desk (before the sale: rep to-dos, price discount approved by the sales manager) → ② Discount controls (after the sale: rebates and credit notes approved by finance, seven checks) → ③ Every Rupee (cash matched). This pack covers ②.</p><p><b>In scope.</b> Request, approval, classification, tax route, recovery through IMS, cash match, sealed evidence, weekly sign-off, MIS.</p>
 <p><b>Out of scope.</b> Filing returns, e-invoice generation, live ERP or GSTN connection, pricing strategy.</p>
-<p><b>Success metric (north star).</b> Rupees recovered or justified per ₹1 of discount given. Sample desk: <b>₹0.85</b>. Guardrail: zero discounts approved by the person who asked for them.</p>
+<p><b>Success metric (north star).</b> Rupees recovered or justified per ₹1 of discount given. Sample desk: <b>₹0.85</b> (break-even is ₹1.00: below that, discounts cost more than they return). Guardrail: zero discounts approved by the person who asked for them.</p>
 <p><b>Assumptions.</b> Sample margin 51.15% (Hindustan Unilever's FY25 gross margin, StockAnalysis — a stand-in, not a fact about any retailer) and GST 18%. Owners are sample roles. A thinner margin makes a discount costlier: 6% off needs 13.3% more buying at 51.15%, 42.9% at 20%.</p></div>
 </div></section>
 
@@ -113,11 +113,11 @@
 
 <section class="bs" id="data"><p class="k">7 · Data dictionary</p><h2>The fields, in plain words</h2><figure class="hl-tag"><div class="hl" data-hl="drawer" data-hl-label="A filing cabinet; the drawer at the pointer height slides out"></div><figcaption><b>Every field has a drawer.</b> The pointer picks a drawer and it slides out: one table, its fields, nothing loose.</figcaption></figure>
 <div class="tw"><table><thead><tr><th>Field</th><th>Table</th><th>Meaning</th><th>Example</th><th>Rule</th></tr></thead><tbody>
-<tr><td><code>invoice_no</code></td><td>invoices</td><td>The original sale the discount is against</td><td>INV-2603-301</td><td>Must exist; fixes the FY and deadline</td></tr>
-<tr><td><code>value</code></td><td>discounts</td><td>Order value before GST</td><td>₹16,00,000</td><td>&gt; 0</td></tr>
-<tr><td><code>baseline</code></td><td>discounts</td><td>The retailer's usual order: average of its past orders</td><td>₹13,50,000</td><td>Computed, not typed</td></tr>
-<tr><td><code>pct</code></td><td>discounts</td><td>Discount %</td><td>6</td><td>0.5–25</td></tr>
-<tr><td><code>basis</code></td><td>discounts</td><td>Whole order, or only above the usual order</td><td>above</td><td><code>all</code> | <code>above</code></td></tr>
+<tr><td><code>invoice_no</code></td><td>invoices</td><td>The original sale the discount is against</td><td>INV-2603-208</td><td>Must exist; fixes the FY and deadline</td></tr>
+<tr><td><code>value</code></td><td>discounts</td><td>Order value before GST</td><td>₹8,00,000</td><td>&gt; 0</td></tr>
+<tr><td><code>baseline</code></td><td>discounts</td><td>The retailer's usual order: average of its past orders</td><td>From past orders</td><td>Computed, not typed</td></tr>
+<tr><td><code>pct</code></td><td>discounts</td><td>Discount %</td><td>8</td><td>Above 0, up to 25 (ServiceNow stores whole %)</td></tr>
+<tr><td><code>basis</code></td><td>discounts</td><td>Whole order, or only above the usual order</td><td>all</td><td><code>all</code> | <code>above</code></td></tr>
 <tr><td><code>purpose</code></td><td>discounts</td><td>What the money is for</td><td>price</td><td><code>price</code> | <code>promo</code> | <code>damage</code> | <code>early</code></td></tr>
 <tr><td><code>route</code></td><td>credit_notes</td><td>GST credit note or financial credit note</td><td>gst</td><td>Reason required</td></tr>
 <tr><td><code>ims_status</code></td><td>credit_notes</td><td>Retailer's answer in IMS</td><td>accepted</td><td>accepted | rejected | pending</td></tr>
