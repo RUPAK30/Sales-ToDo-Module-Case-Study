@@ -2,6 +2,9 @@
 
 > **Live:** [tentoday.vercel.app](https://tentoday.vercel.app) · Product case study by **Rupak Ghanpathi** · B2B sales execution
 
+> **Built Sep–Dec 2026 by Rupak Ghanpathi (ex-HDFC Bank Business Analyst), the way I worked at HDFC: BRD → rules → UAT → release.** Every change is in the commit history.
+> Now live as **Ten Today**: sales desk (18 UAT cases) plus post-sale discount controls (12 UAT cases), 86 automated tests, and the approval workflow also built on ServiceNow with 6 automated (ATF) tests.
+
 A mobile To-Do module that tells a salesperson what to act on now, why, and what to do next, without becoming another CRM or a tool for watching people.
 
 **Live site:** [tentoday.vercel.app](https://tentoday.vercel.app) · [Executable specification](https://tentoday.vercel.app/cockpit.html)
