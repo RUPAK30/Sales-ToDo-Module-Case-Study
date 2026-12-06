@@ -488,7 +488,7 @@ export function approveScheme(w0, schemeId, actor) {
 /* ---------- handoff contract v1 with Every Rupee (everyrupee finance desk) ---------- */
 const enc = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const dec = t => JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/')))));
-export const EVERY_RUPEE = 'https://every-rupee-gets-owner.lovable.app/demo';
+export const EVERY_RUPEE = 'https://everyrupee-app.vercel.app/demo';
 export function financeLink(w, apvId) {
   const a = findApv(w, apvId);
   if (a.status !== 'approved') fail('Only approved discounts go to finance.');
