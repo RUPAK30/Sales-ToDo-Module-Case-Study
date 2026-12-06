@@ -1,13 +1,21 @@
-# Sales To-Do Module: "100 open leads. 10 actions today."
+# Ten Today — Sales-to-Finance Deal & Discount Approval System
 
-> **Live:** [tentoday.vercel.app](https://tentoday.vercel.app) · Product case study by **Rupak Ghanpathi** · B2B sales execution
+**Live:** [tentoday.vercel.app](https://tentoday.vercel.app) · **Product:** [tentoday.vercel.app/app.html](https://tentoday.vercel.app/app.html) · Built by **Rupak Ghanpathi**, ex-HDFC Bank Business Analyst
 
-> **Built Sep–Dec 2026 by Rupak Ghanpathi (ex-HDFC Bank Business Analyst), the way I worked at HDFC: BRD → rules → UAT → release.** Every change is in the commit history.
-> Now live as **Ten Today**: sales desk (18 UAT cases) plus post-sale discount controls (12 UAT cases), 86 automated tests, and the approval workflow also built on ServiceNow with 6 automated (ATF) tests.
+## Business problem
+Deals stall between the sales rep and the approver, and discounts given after a sale often don't pay back. Reps sit on 100+ open leads with no clear next action, and a pending discount leaves nobody owning the clock.
 
-A mobile To-Do module that tells a salesperson what to act on now, why, and what to do next, without becoming another CRM or a tool for watching people.
+## System design & controls
+- **Today, capped at 10:** each rep gets 10 ranked actions with a reason for each; rescheduling can't fake "on time".
+- **Approval routing:** a discount ask freezes the rep's task and moves the clock to the approver, who sees the ask, the margin floor and the customer's overdue balance. Limits by role; nobody approves their own ask.
+- **Post-sale discount controls:** seven checks (break-even, right approver, paperwork, GST acceptance, cash received, record integrity); a failed check becomes a ticket with an owner and a deadline.
+- **Tamper-evident record:** every ask, decision and order is SHA-256 hash-chained; approvals hand off to Every Rupee for settlement.
+- **Tested:** 86 automated tests, 30 UAT cases, and the approval flow also built on ServiceNow with 6 ATF tests.
 
-**Live site:** [tentoday.vercel.app](https://tentoday.vercel.app) · [Executable specification](https://tentoday.vercel.app/cockpit.html)
+## Live demo
+[Product](https://tentoday.vercel.app/app.html) · [Discount controls](https://tentoday.vercel.app/app.html#controls) · [Executable specification](https://tentoday.vercel.app/cockpit.html) · [Case: one ₹64,000 discount](https://tentoday.vercel.app/case.html)
+
+> Built Sep–Dec 2026, the way I worked at HDFC: BRD → rules → UAT → release. Every change is in the commit history.
 
 ## Where it fits
 Deals stall between the rep and the approver. Industry surveys suggest slow approvals cost deals: in Conga's own survey, 45% of companies lost a deal in six months to slow quote approval ([Conga](https://conga.com/resources/blog/how-shorten-your-sales-cycle-fix-handoffs-not-hustle), vendor survey). Ten Today freezes the rep's follow-up while a discount approval is pending, puts the clock on the approver, and shows the three numbers needed to decide: ask, margin floor and the customer's overdue balance. Validate with sales heads before relying on it.
@@ -63,5 +71,3 @@ Callbacks are pinned at the time the customer agreed. Future tasks wait in an In
 ## Skills shown
 Problem framing · workflow and state design · prioritisation rules · edge cases · MVP scoping · success metrics and guardrails
 
----
-*Independent product design case study: a concept, not a shipped product. Targets are configurable defaults; examples are illustrative.*
